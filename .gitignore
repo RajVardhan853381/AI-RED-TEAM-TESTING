@@ -21,6 +21,7 @@ ENV/
 .coverage
 htmlcov/
 *.log
+graphify-out/
 
 # IDE
 .vscode/
