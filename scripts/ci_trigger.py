@@ -7,6 +7,10 @@ import httpx
 
 def main():
     base_url = os.environ.get("HARNESS_API_URL", "http://localhost:8000")
+    if not base_url.strip():
+        print("Skipping Red-Team CI Suite: HARNESS_API_URL is not configured.")
+        return
+
     ci_secret = os.environ.get("CI_WEBHOOK_SECRET", "redteam-ci-secret-token-12345")
     target = os.environ.get("TARGET_NAME", "mock_rag")
 
